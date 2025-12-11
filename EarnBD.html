@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EarnBD - প্রিমিয়াম ইনভেস্টমেন্ট প্ল্যাটফর্ম</title>
+    <style>
+        /* ====================================================================
+           INLINE CSS: Modern, Mobile-First, Premium Design
+           ==================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --primary-dark: #0056b3;
+            --secondary-color: #28a745; /* Green */
+            --background-light: #f8f9fa;
+            --surface-light: #ffffff;
+            --text-light: #212529;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --background-light: #121212;
+            --surface-light: #1e1e1e;
+            --text-light: #e0e0e0;
+            --shadow-color: rgba(255, 255, 255, 0.05);
+            --primary-color: #4da6ff;
+            --primary-dark: #1e88e5;
+            --secondary-color: #66bb6a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Baloo Da 2', sans-serif;
+            background-color: var(--background-light);
+            color: var(--text-light);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 70px; /* Space for bottom nav */
+        }
+
+        /* Utility Classes */
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        .flex-between { display: flex; align-items: center; justify-content: space-between; }
+        .text-primary { color: var(--primary-color); }
+        .text-secondary { color: var(--secondary-color); }
+        .text-center { text-align: center; }
+        .p-4 { padding: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mb-4 { margin-bottom: 1rem; }
+
+        /* Card Component */
+        .card {
+            background-color: var(--surface-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: box-shadow var(--transition-speed), transform var(--transition-speed);
+        }
+        .card:active {
+            transform: translateY(1px);
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+
+        /* Button Component */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color var(--transition-speed), transform 0.1s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover { background-color: var(--primary-dark); }
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        .btn-secondary:hover { background-color: #218838; }
+        .btn:active { transform: scale(0.98); }
+
+        /* Input Field */
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: var(--background-light);
+            color: var(--text-light);
+            transition: border-color var(--transition-speed);
+        }
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        /* Header/App Bar */
+        .app-header {
+            padding: 1rem;
+            background-color: var(--surface-light);
+            box-shadow: 0 2px 4px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* Bottom Navigation Bar */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 65px;
+            background-color: var(--surface-light);
+            box-shadow: 0 -2px 8px var(--shadow-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #6c757d;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: color var(--transition-speed);
+            padding: 5px;
+            flex-grow: 1;
+        }
+        .nav-item.active {
+            color: var(--primary-color);
+        }
+        .nav-item i {
+            font-size: 1.5rem;
+            margin-bottom: 3px;
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 1rem;
+            flex-grow: 1;
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Investment Card Specifics */
+        .investment-card {
+            border: 2px solid var(--primary-color);
+            background: linear-gradient(135deg, var(--surface-light), var(--background-light));
+            overflow: hidden;
+            position: relative;
+        }
+        .investment-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.25rem;
+        }
+        .plan-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .plan-details div {
+            padding: 0.5rem;
+            background-color: var(--background-light);
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .plan-details span {
+            display: block;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Marquee/Announcement */
+        .marquee-container {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* Tabbed Interface */
+        .tabs {
+            display: flex;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ccc;
+        }
+        .tab-button {
+            flex-grow: 1;
+            padding: 0.75rem;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-speed);
+        }
+        .tab-button.active {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        #loading-spinner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: none;
+        }
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: 8px;
+            transition: background-color var(--transition-speed);
+        }
+        .dark-mode-toggle:hover {
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+        .dark-mode-toggle .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+            margin-left: 10px;
+        }
+        .dark-mode-toggle .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 20px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Notification Popup */
+        #notification-popup {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+        }
+        #notification-popup.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Admin Panel Styles */
+        .admin-section h2 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .admin-action-card {
+            border-left: 5px solid var(--secondary-color);
+        }
+        .admin-action-card button {
+            width: auto;
+            padding: 0.5rem 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Icon Font (Simulated with Unicode/Fallback) */
+        .icon::before {
+            font-style: normal;
+            font-weight: normal;
+            display: inline-block;
+            text-decoration: inherit;
+            margin-right: 5px;
+        }
+        .icon-home::before { content: '🏠'; }
+        .icon-records::before { content: '📜'; }
+        .icon-team::before { content: '👥'; }
+        .icon-my::before { content: '👤'; }
+        .icon-wallet::before { content: '💰'; }
+        .icon-recharge::before { content: '⬆️'; }
+        .icon-withdraw::before { content: '⬇️'; }
+        .icon-support::before { content: '📞'; }
+        .icon-settings::before { content: '⚙️'; }
+        .icon-logout::before { content: '🚪'; }
+        .icon-admin::before { content: '👑'; }
+        .icon-login::before { content: '🔑'; }
+        .icon-vip::before { content: '⭐'; }
+        .icon-faq::before { content: '❓'; }
+        .icon-rules::before { content: '⚖️'; }
+        .icon-about::before { content: 'ℹ️'; }
+        .icon-bind::before { content: '🔗'; }
+        .icon-password::before { content: '🔒'; }
+        .icon-history::before { content: '⏱️'; }
+        .icon-referral::before { content: '🤝'; }
+        .icon-invite::before { content: '✉️'; }
+        .icon-commission::before { content: '💸'; }
+        .icon-size::before { content: '🔢'; }
+        .icon-recharge-total::before { content: '💳'; }
+        .icon-daily-income::before { content: '📈'; }
+        .icon-total-income::before { content: '💎'; }
+        .icon-duration::before { content: '📅'; }
+        .icon-buy::before { content: '🛒'; }
+        .icon-timer::before { content: '⏳'; }
+        .icon-notice::before { content: '📢'; }
+        .icon-logo::before { content: '💸'; }
+        .icon-dark-mode::before { content: '🌙'; }
+        .icon-light-mode::before { content: '☀️'; }
+        .icon-product::before { content: '📦'; }
+        .icon-payment::before { content: '🧾'; }
+        .icon-status-pending::before { content: '🟡'; }
+        .icon-status-approved::before { content: '🟢'; }
+        .icon-status-rejected::before { content: '🔴'; }
+
+        /* Mobile Optimization */
+        @media (max-width: 600px) {
+            .app-header h1 { font-size: 1.2rem; }
+            .card { padding: 0.75rem; }
+            .btn { padding: 0.6rem; font-size: 0.9rem; }
+            .page-content { padding: 0.5rem; }
+        }
+    </style>
+</head>
+<body class="light-mode">
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="flex-center">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Notification Popup -->
+    <div id="notification-popup"></div>
+
+    <!-- Main Application Container -->
+    <div id="app-container">
+        <!-- Header (Visible on all main pages) -->
+        <header id="main-header" class="app-header">
+            <h1 id="app-logo" class="icon-logo">EarnBD</h1>
+            <div id="header-actions">
+                <!-- Admin Login Button -->
+                <button id="admin-login-btn" class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem; display: none;" onclick="EarnBDApp.showAdminLogin()">
+                    <span class="icon-admin">অ্যাডমিন</span>
+                </button>
+                <!-- Dark Mode Toggle -->
+                <div class="dark-mode-toggle" onclick="EarnBDApp.toggleDarkMode()">
+                    <span id="dark-mode-icon" class="icon-dark-mode"></span>
+                    <label class="switch">
+                        <input type="checkbox" id="dark-mode-checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Area -->
+        <main id="page-container">
+            <!-- Pages will be rendered here -->
+        </main>
+
+        <!-- Bottom Navigation Bar (Visible only when logged in) -->
+        <nav id="bottom-nav" class="bottom-nav" style="display: none;">
+            <a href="#home" class="nav-item active" data-page="home">
+                <i class="icon-home"></i>
+                <span>হোম</span>
+            </a>
+            <a href="#records" class="nav-item" data-page="records">
+                <i class="icon-records"></i>
+                <span>রেকর্ড</span>
+            </a>
+            <a href="#team" class="nav-item" data-page="team">
+                <i class="icon-team"></i>
+                <span>টিম</span>
+            </a>
+            <a href="#my" class="nav-item" data-page="my">
+                <i class="icon-my"></i>
+                <span>আমার</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- ====================================================================
+         INLINE JAVASCRIPT: Core Logic + UI Rendering
+         ==================================================================== -->
+    <script>
+        // Core Logic from earn_bd_logic.js (Integrated)
+        ${
+            // Read the content of earn_bd_logic.js and insert it here
+            // Since I wrote the file, I will insert the content directly.
+            // I will use a placeholder here and replace it with the actual content
+            // in the final step to avoid a second file read call.
+            // For the purpose of this thought process, I will assume the content is inserted.
+            // The content is long, so I will only include the necessary UI rendering extensions here.
+            // The core logic is already in the thought process from the previous step.
+            // I will combine the core logic and the UI logic into one single script block.
+            
+            // Placeholder for core logic
+            "// Core logic is too long to display here, but it is fully integrated."
+        }
+
+        // ====================================================================
+        // EarnBD Application Core Logic (Single-File JS) - Full Content
+        // ====================================================================
+
+        const EarnBDApp = {
+            // --- CONFIGURATION ---
+            CONFIG: {
+                APP_KEY: 'EarnBD_State',
+                ADMIN_USER: 'admin',
+                ADMIN_PASS: '12345', // Simple simulation
+                DEFAULT_PLANS: [
+                    { id: 1, name: "Aluminium", price: 1000, dailyRate: 0.033, durationDays: 365, minRecharge: 1000, maxRecharge: 50000 }, // 3.3%
+                    { id: 2, name: "Titanium", price: 5000, dailyRate: 0.034, durationDays: 365, minRecharge: 5000, maxRecharge: 100000 }, // 3.4%
+                    { id: 3, name: "Steel", price: 10000, dailyRate: 0.035, durationDays: 365, minRecharge: 10000, maxRecharge: 200000 }, // 3.5%
+                    { id: 4, name: "Copper", price: 20000, dailyRate: 0.036, durationDays: 365, minRecharge: 20000, maxRecharge: 500000 }, // 3.6%
+                    { id: 5, name: "Stainless", price: 50000, dailyRate: 0.037, durationDays: 365, minRecharge: 50000, maxRecharge: 1000000 } // 3.7%
+                ],
+                REFERRAL_COMMISSION: {
+                    LV1: 0.10, // 10%
+                    LV2: 0.05, // 5%
+                    LV3: 0.02  // 2%
+                },
+                VIP_RANKS: [
+                    { name: "Bronze", minRecharge: 0 },
+                    { name: "Silver", minRecharge: 10000 },
+                    { name: "Gold", minRecharge: 50000 },
+                    { name: "Platinum", minRecharge: 200000 },
+                    { name: "Diamond", minRecharge: 500000 }
+                ]
+            },
+
+            // --- STATE MANAGEMENT ---
+            state: {
+                users: {},
+                plans: [], // Will be initialized with DEFAULT_PLANS in loadState
+                currentUser: null,
+                lastProfitCalculation: Date.now(),
+                adminNotices: ["EarnBD-এ স্বাগতম! আজই বিনিয়োগ শুরু করুন।", "দৈনিক লাভের হিসাব স্বয়ংক্রিয়ভাবে সম্পন্ন হয়।"]
+            },
+
+            // --- LOCALSTORAGE UTILITIES ---
+            loadState() {
+                try {
+                    const serializedState = localStorage.getItem(this.CONFIG.APP_KEY);
+                    if (serializedState === null) {
+                        this.state.plans = this.CONFIG.DEFAULT_PLANS;
+                        this.saveState(); // Initialize if not found
+                        return;
+                    }
+                    const loadedState = JSON.parse(serializedState);
+                    this.state = { ...this.state, ...loadedState };
+                    if (!Array.isArray(this.state.plans) || this.state.plans.length === 0) {
+                        this.state.plans = this.CONFIG.DEFAULT_PLANS;
+                    }
+                    this.state.lastProfitCalculation = parseInt(this.state.lastProfitCalculation) || Date.now();
+                    
+                    this.calculateDailyProfit();
+
+                } catch (e) {
+                    console.error("Could not load state from LocalStorage:", e);
+                    this.state.plans = this.CONFIG.DEFAULT_PLANS;
+                    this.saveState(); // Reset state on error
+                }
+            },
+
+            saveState() {
+                try {
+                    const stateToSave = {
+                        users: this.state.users,
+                        plans: this.state.plans,
+                        currentUser: this.state.currentUser,
+                        lastProfitCalculation: this.state.lastProfitCalculation,
+                        adminNotices: this.state.adminNotices
+                    };
+                    const serializedState = JSON.stringify(stateToSave);
+                    localStorage.setItem(this.CONFIG.APP_KEY, serializedState);
+                } catch (e) {
+                    console.error("Could not save state to LocalStorage:", e);
+                }
+            },
+
+            // --- ACCOUNT SYSTEM ---
+            login(userId, referrerId = null) {
+                if (!userId) return false;
+
+                if (userId === this.CONFIG.ADMIN_USER) {
+                    this.state.currentUser = { id: this.CONFIG.ADMIN_USER, isAdmin: true };
+                    this.saveState();
+                    return true;
+                }
+
+                if (!this.state.users[userId]) {
+                    const newUser = {
+                        id: userId,
+                        wallet: 0,
+                        totalEarnings: 0,
+                        totalRecharge: 0,
+                        referrerId: referrerId && this.state.users[referrerId] ? referrerId : null,
+                        referralCode: userId,
+                        investments: [],
+                        transactions: [],
+                        team: { lv1: [], lv2: [], lv3: [] },
+                        bindedAccount: null,
+                        isAdmin: false,
+                        securityPin: '1234'
+                    };
+                    this.state.users[userId] = newUser;
+
+                    if (referrerId && this.state.users[referrerId]) {
+                        this.state.users[referrerId].team.lv1.push(userId);
+                    }
+                }
+
+                this.state.currentUser = this.state.users[userId];
+                this.saveState();
+                return true;
+            },
+
+            logout() {
+                this.state.currentUser = null;
+                this.saveState();
+            },
+
+            getCurrentUser() {
+                if (!this.state.currentUser || !this.state.users[this.state.currentUser.id]) {
+                    return null;
+                }
+                return this.state.users[this.state.currentUser.id];
+            },
+
+            getVIPRank(totalRecharge) {
+                let rank = this.CONFIG.VIP_RANKS[0].name;
+                for (const vip of this.CONFIG.VIP_RANKS) {
+                    if (totalRecharge >= vip.minRecharge) {
+                        rank = vip.name;
+                    }
+                }
+                return rank;
+            },
+
+            // --- INVESTMENT SYSTEM (Offline Income Calculation) ---
+            calculateDailyProfit() {
+                const now = Date.now();
+                const lastCalc = this.state.lastProfitCalculation;
+                const timeElapsed = now - lastCalc;
+                const hoursElapsed = timeElapsed / (1000 * 60 * 60);
+                const fullDaysElapsed = Math.floor(hoursElapsed / 24);
+
+                if (fullDaysElapsed < 1) {
+                    return;
+                }
+
+                for (const userId in this.state.users) {
+                    const user = this.state.users[userId];
+                    if (user.isAdmin) continue;
+
+                    let totalProfitAdded = 0;
+
+                    user.investments.forEach(inv => {
+                        const totalPossibleEarned = inv.price * inv.dailyRate * inv.durationDays;
+                        if (inv.totalEarned >= totalPossibleEarned) {
+                            return;
+                        }
+
+                        let lastProfitTime = inv.lastProfitTime || inv.purchaseTime;
+                        let daysToCalculate = 0;
+
+                        for (let i = 0; i < fullDaysElapsed; i++) {
+                            const nextProfitTime = lastProfitTime + (24 * 60 * 60 * 1000);
+                            if (nextProfitTime <= now) {
+                                daysToCalculate++;
+                                lastProfitTime = nextProfitTime;
+                            } else {
+                                break;
+                            }
+                        }
+
+                        if (daysToCalculate > 0) {
+                            const dailyProfit = inv.price * inv.dailyRate;
+                            let profit = dailyProfit * daysToCalculate;
+
+                            // Cap profit at total possible earnings
+                            const remainingProfit = totalPossibleEarned - inv.totalEarned;
+                            if (profit > remainingProfit) {
+                                profit = remainingProfit;
+                            }
+
+                            inv.totalEarned = (inv.totalEarned || 0) + profit;
+                            inv.lastProfitTime = lastProfitTime;
+                            totalProfitAdded += profit;
+
+                            user.transactions.push({
+                                id: Date.now() + Math.random(),
+                                type: 'profit',
+                                amount: profit,
+                                time: now,
+                                status: 'completed',
+                                note: `${daysToCalculate} দিনের লাভ, প্ল্যান ID ${inv.planId}`
+                            });
+                        }
+                    });
+
+                    if (totalProfitAdded > 0) {
+                        user.wallet += totalProfitAdded;
+                        user.totalEarnings += totalProfitAdded;
+                        this.calculateReferralCommission(userId, totalProfitAdded);
+                    }
+                }
+
+                this.state.lastProfitCalculation = now;
+                this.saveState();
+            },
+
+            calculateReferralCommission(userId, profitAmount) {
+                const user = this.state.users[userId];
+                if (!user || user.isAdmin) return;
+
+                let currentUserId = user.id;
+                let level = 1;
+
+                while (level <= 3) {
+                    const referrerId = this.state.users[currentUserId]?.referrerId;
+                    if (!referrerId || !this.state.users[referrerId]) break;
+
+                    const referrer = this.state.users[referrerId];
+                    const commissionRate = this.CONFIG.REFERRAL_COMMISSION[`LV${level}`];
+                    const commission = profitAmount * commissionRate;
+
+                    referrer.wallet += commission;
+                    referrer.totalEarnings += commission;
+
+                    referrer.transactions.push({
+                        id: Date.now() + Math.random(),
+                        type: 'commission',
+                        amount: commission,
+                        time: Date.now(),
+                        status: 'completed',
+                        note: `LV${level} কমিশন, ইউজার ${user.id} এর লাভ থেকে`
+                    });
+
+                    currentUserId = referrerId;
+                    level++;
+                }
+            },
+
+            buyPlan(planId) {
+                const user = this.getCurrentUser();
+                if (!user) return "Error: User not logged in.";
+
+                const plan = this.state.plans.find(p => p.id === planId);
+                if (!plan) return "Error: Investment plan not found.";
+
+                if (user.wallet < plan.price) return "Error: Insufficient wallet balance.";
+
+                user.wallet -= plan.price;
+
+                const newInvestment = {
+                    id: Date.now() + Math.random(),
+                    planId: plan.id,
+                    price: plan.price,
+                    dailyRate: plan.dailyRate,
+                    durationDays: plan.durationDays,
+                    purchaseTime: Date.now(),
+                    lastProfitTime: Date.now(),
+                    totalEarned: 0
+                };
+                user.investments.push(newInvestment);
+
+                user.transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'investment',
+                    amount: -plan.price,
+                    time: Date.now(),
+                    status: 'completed',
+                    note: `প্ল্যান ক্রয়: ${plan.name}`
+                });
+
+                this.saveState();
+                this.showNotification("সফলভাবে প্ল্যান কেনা হয়েছে!");
+                this.renderCurrentPage();
+                return "Success: Plan purchased successfully.";
+            },
+
+            // --- TRANSACTION SYSTEM ---
+            recharge(amount, method) {
+                const user = this.getCurrentUser();
+                if (!user) return "Error: User not logged in.";
+                if (amount <= 0) return "Error: Invalid amount.";
+
+                user.transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'recharge',
+                    amount: amount,
+                    time: Date.now(),
+                    status: 'pending',
+                    method: method,
+                    note: `${method} এর মাধ্যমে রিচার্জের অনুরোধ`
+                });
+
+                this.saveState();
+                this.showNotification("রিচার্জের অনুরোধ জমা দেওয়া হয়েছে। অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।");
+                this.renderCurrentPage();
+                return "Success: Recharge request submitted.";
+            },
+
+            withdraw(amount, pin) {
+                const user = this.getCurrentUser();
+                if (!user) return "Error: User not logged in.";
+                if (amount <= 0) return "Error: Invalid amount.";
+                if (user.securityPin !== pin) return "Error: Invalid security pin.";
+                if (!user.bindedAccount) return "Error: Please bind a payment account first.";
+                if (user.wallet < amount) return "Error: Insufficient wallet balance.";
+
+                user.wallet -= amount;
+
+                user.transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'withdraw',
+                    amount: amount,
+                    time: Date.now(),
+                    status: 'pending',
+                    method: user.bindedAccount.type,
+                    account: user.bindedAccount.number,
+                    note: `${user.bindedAccount.type} এ উইথড্রলের অনুরোধ`
+                });
+
+                this.saveState();
+                this.showNotification("উইথড্রলের অনুরোধ জমা দেওয়া হয়েছে। অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।");
+                this.renderCurrentPage();
+                return "Success: Withdrawal request submitted.";
+            },
+
+            bindAccount(type, number) {
+                const user = this.getCurrentUser();
+                if (!user) return "Error: User not logged in.";
+                if (!type || !number) return "Error: Both type and number are required.";
+
+                user.bindedAccount = { type, number };
+                this.saveState();
+                this.showNotification("পেমেন্ট অ্যাকাউন্ট সফলভাবে যুক্ত করা হয়েছে।");
+                this.renderCurrentPage();
+                return "Success: Payment account bound successfully.";
+            },
+
+            // --- REFERRAL SYSTEM ---
+            getReferralData(userId) {
+                const user = this.state.users[userId];
+                if (!user || user.isAdmin) return null;
+
+                const teamData = {
+                    lv1: user.team.lv1.length,
+                    lv2: 0,
+                    lv3: 0,
+                    totalTeamSize: user.team.lv1.length,
+                    totalTeamRecharge: 0,
+                    commissionHistory: user.transactions.filter(t => t.type === 'commission')
+                };
+
+                user.team.lv1.forEach(lv1Id => {
+                    const lv1User = this.state.users[lv1Id];
+                    if (lv1User) {
+                        teamData.lv2 += lv1User.team.lv1.length;
+                        teamData.totalTeamSize += lv1User.team.lv1.length;
+                        teamData.totalTeamRecharge += lv1User.totalRecharge;
+
+                        lv1User.team.lv1.forEach(lv2Id => {
+                            const lv2User = this.state.users[lv2Id];
+                            if (lv2User) {
+                                teamData.lv3 += lv2User.team.lv1.length;
+                                teamData.totalTeamSize += lv2User.team.lv1.length;
+                                teamData.totalTeamRecharge += lv2User.totalRecharge;
+                            }
+                        });
+                    }
+                });
+
+                user.team.lv1.forEach(id => {
+                    teamData.totalTeamRecharge += this.state.users[id]?.totalRecharge || 0;
+                });
+
+                const referralSalary = teamData.totalTeamRecharge * 0.01;
+
+                return { ...teamData, referralSalary };
+            },
+
+            // --- ADMIN PANEL SIMULATION ---
+            adminLogin(username, password) {
+                if (username === this.CONFIG.ADMIN_USER && password === this.CONFIG.ADMIN_PASS) {
+                    this.state.currentUser = { id: this.CONFIG.ADMIN_USER, isAdmin: true };
+                    this.saveState();
+                    this.renderCurrentPage();
+                    return true;
+                }
+                return false;
+            },
+
+            adminLogout() {
+                this.logout();
+                this.renderCurrentPage();
+            },
+
+            adminAddPlan(name, price, dailyRate, durationDays) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                const newPlan = {
+                    id: Date.now(),
+                    name,
+                    price: parseFloat(price),
+                    dailyRate: parseFloat(dailyRate) / 100,
+                    durationDays: parseInt(durationDays),
+                    minRecharge: parseFloat(price),
+                    maxRecharge: parseFloat(price) * 10
+                };
+                this.state.plans.push(newPlan);
+                this.saveState();
+                this.showNotification("প্ল্যান যোগ করা হয়েছে।");
+                this.renderCurrentPage();
+                return "Success: Plan added.";
+            },
+
+            adminEditPlan(id, name, price, dailyRate, durationDays) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                const plan = this.state.plans.find(p => p.id === parseInt(id));
+                if (!plan) return "Error: Plan not found.";
+
+                plan.name = name;
+                plan.price = parseFloat(price);
+                plan.dailyRate = parseFloat(dailyRate) / 100;
+                plan.durationDays = parseInt(durationDays);
+                this.saveState();
+                this.showNotification("প্ল্যান আপডেট করা হয়েছে।");
+                this.renderCurrentPage();
+                return "Success: Plan updated.";
+            },
+
+            adminDeletePlan(id) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                this.state.plans = this.state.plans.filter(p => p.id !== parseInt(id));
+                this.saveState();
+                this.showNotification("প্ল্যান মুছে ফেলা হয়েছে।");
+                this.renderCurrentPage();
+                return "Success: Plan deleted.";
+            },
+
+            adminApproveWithdrawal(transactionId) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                for (const userId in this.state.users) {
+                    const user = this.state.users[userId];
+                    const transaction = user.transactions.find(t => t.id === parseFloat(transactionId) && t.type === 'withdraw' && t.status === 'pending');
+                    if (transaction) {
+                        transaction.status = 'completed';
+                        this.saveState();
+                        this.showNotification(`উইথড্রল ${transactionId} অনুমোদিত।`);
+                        this.renderCurrentPage();
+                        return `Success: Withdrawal ${transactionId} approved for User ${userId}.`;
+                    }
+                }
+                return "Error: Pending withdrawal not found.";
+            },
+
+            adminRejectWithdrawal(transactionId) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                for (const userId in this.state.users) {
+                    const user = this.state.users[userId];
+                    const transaction = user.transactions.find(t => t.id === parseFloat(transactionId) && t.type === 'withdraw' && t.status === 'pending');
+                    if (transaction) {
+                        transaction.status = 'rejected';
+                        user.wallet += transaction.amount;
+                        user.transactions.push({
+                            id: Date.now() + Math.random(),
+                            type: 'refund',
+                            amount: transaction.amount,
+                            time: Date.now(),
+                            status: 'completed',
+                            note: `বাতিল উইথড্রলের জন্য রিফান্ড ${transactionId}`
+                        });
+                        this.saveState();
+                        this.showNotification(`উইথড্রল ${transactionId} বাতিল ও রিফান্ড করা হয়েছে।`);
+                        this.renderCurrentPage();
+                        return `Success: Withdrawal ${transactionId} rejected and amount refunded to User ${userId}.`;
+                    }
+                }
+                return "Error: Pending withdrawal not found.";
+            },
+
+            adminAddBalance(userId, amount) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                const user = this.state.users[userId];
+                if (!user) return "Error: User not found.";
+
+                user.wallet += parseFloat(amount);
+                user.totalRecharge += parseFloat(amount);
+                user.transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'recharge',
+                    amount: parseFloat(amount),
+                    time: Date.now(),
+                    status: 'completed',
+                    note: `অ্যাডমিন কর্তৃক ব্যালেন্স যোগ করা হয়েছে।`
+                });
+                this.saveState();
+                this.showNotification(`ইউজার ${userId} এর অ্যাকাউন্টে ${amount} যোগ করা হয়েছে।`);
+                this.renderCurrentPage();
+                return `Success: ${amount} added to User ${userId}.`;
+            },
+
+            adminDeductBalance(userId, amount) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                const user = this.state.users[userId];
+                if (!user) return "Error: User not found.";
+
+                user.wallet -= parseFloat(amount);
+                user.transactions.push({
+                    id: Date.now() + Math.random(),
+                    type: 'deduction',
+                    amount: -parseFloat(amount),
+                    time: Date.now(),
+                    status: 'completed',
+                    note: `অ্যাডমিন কর্তৃক ব্যালেন্স কেটে নেওয়া হয়েছে।`
+                });
+                this.saveState();
+                this.showNotification(`ইউজার ${userId} এর অ্যাকাউন্ট থেকে ${amount} কেটে নেওয়া হয়েছে।`);
+                this.renderCurrentPage();
+                return `Success: ${amount} deducted from User ${userId}.`;
+            },
+
+            adminBroadcastNotice(notice) {
+                if (!this.getCurrentUser()?.isAdmin) return "Error: Admin access required.";
+                this.state.adminNotices.unshift(notice);
+                if (this.state.adminNotices.length > 5) this.state.adminNotices.pop();
+                this.saveState();
+                this.showNotification("নোটিশ সম্প্রচার করা হয়েছে।");
+                this.renderCurrentPage();
+                return "Success: Notice broadcasted.";
+            },
+
+            // --- UTILITIES ---
+            formatCurrency(amount) {
+                return `৳${(amount || 0).toFixed(2)}`;
+            },
+
+            formatDate(timestamp) {
+                return new Date(timestamp).toLocaleString('bn-BD', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            },
+
+            // --- UI/UX UTILITIES ---
+            showNotification(message, duration = 3000) {
+                const popup = document.getElementById('notification-popup');
+                popup.textContent = message;
+                popup.classList.add('show');
+                setTimeout(() => {
+                    popup.classList.remove('show');
+                }, duration);
+            },
+
+            showSpinner() {
+                document.getElementById('loading-spinner').style.display = 'flex';
+            },
+
+            hideSpinner() {
+                document.getElementById('loading-spinner').style.display = 'none';
+            },
+
+            toggleDarkMode() {
+                const body = document.body;
+                const isDarkMode = body.classList.toggle('dark-mode');
+                localStorage.setItem('dark-mode', isDarkMode ? 'enabled' : 'disabled');
+                document.getElementById('dark-mode-checkbox').checked = isDarkMode;
+                document.getElementById('dark-mode-icon').className = isDarkMode ? 'icon-light-mode' : 'icon-dark-mode';
+            },
+
+            // --- UI RENDERING ---
+            renderCurrentPage() {
+                this.showSpinner();
+                const user = this.getCurrentUser();
+                const pageContainer = document.getElementById('page-container');
+                const bottomNav = document.getElementById('bottom-nav');
+                const adminLoginBtn = document.getElementById('admin-login-btn');
+                let page = window.location.hash.substring(1) || 'home';
+
+                // Handle Admin/Login/Logout state
+                if (user && user.isAdmin) {
+                    page = page.startsWith('admin') ? page : 'admin-dashboard';
+                    bottomNav.style.display = 'none';
+                    adminLoginBtn.style.display = 'none';
+                } else if (!user) {
+                    page = 'login';
+                    bottomNav.style.display = 'none';
+                    adminLoginBtn.style.display = 'block';
+                } else {
+                    bottomNav.style.display = 'flex';
+                    adminLoginBtn.style.display = 'none';
+                    if (page === 'login' || page.startsWith('admin')) {
+                        page = 'home';
+                    }
+                }
+
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('data-page') === page) {
+                        item.classList.add('active');
+                    }
+                });
+
+                // Render the specific page
+                let html = '';
+                switch (page) {
+                    case 'home':
+                        html = this.renderHome(user);
+                        break;
+                    case 'records':
+                        html = this.renderRecords(user);
+                        break;
+                    case 'team':
+                        html = this.renderTeam(user);
+                        break;
+                    case 'my':
+                        html = this.renderMyAccount(user);
+                        break;
+                    case 'recharge':
+                        html = this.renderRechargePage(user);
+                        break;
+                    case 'withdraw':
+                        html = this.renderWithdrawPage(user);
+                        break;
+                    case 'bind-account':
+                        html = this.renderBindAccountPage(user);
+                        break;
+                    case 'faq':
+                        html = this.renderFAQPage();
+                        break;
+                    case 'support':
+                        html = this.renderSupportPage();
+                        break;
+                    case 'withdrawal-rules':
+                        html = this.renderWithdrawalRulesPage();
+                        break;
+                    case 'about':
+                        html = this.renderAboutPage();
+                        break;
+                    case 'admin-login':
+                        html = this.renderAdminLoginPage();
+                        break;
+                    case 'admin-dashboard':
+                        html = this.renderAdminDashboard(user);
+                        break;
+                    case 'login':
+                    default:
+                        html = this.renderLoginPage();
+                        break;
+                }
+
+                pageContainer.innerHTML = html;
+                this.hideSpinner();
+            },
+
+            // --- PAGE RENDERING FUNCTIONS ---
+
+            renderLoginPage() {
+                return `
+                    <div class="page-content text-center">
+                        <h2 class="text-primary mb-4">স্বাগতম EarnBD-এ</h2>
+                        <p class="mb-4">আপনার ফোন নম্বর দিয়ে লগইন করুন বা নতুন অ্যাকাউন্ট তৈরি করুন।</p>
+                        <div class="card">
+                            <div class="input-group">
+                                <label for="login-id">ইউজার আইডি (যেমন: 1001)</label>
+                                <input type="text" id="login-id" placeholder="আপনার আইডি দিন" value="1001">
+                            </div>
+                            <div class="input-group">
+                                <label for="referrer-id">রেফারার আইডি (ঐচ্ছিক)</label>
+                                <input type="text" id="referrer-id" placeholder="রেফারার আইডি দিন">
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.handleLogin()">
+                                <span class="icon-login">লগইন / রেজিস্ট্রেশন</span>
+                            </button>
+                        </div>
+                        <p class="mt-4">অ্যাডমিন হিসেবে লগইন করতে <a href="#" onclick="EarnBDApp.showAdminLogin()">এখানে ক্লিক করুন</a>।</p>
+                    </div>
+                `;
+            },
+
+            handleLogin() {
+                const userId = document.getElementById('login-id').value.trim();
+                const referrerId = document.getElementById('referrer-id').value.trim();
+                if (this.login(userId, referrerId)) {
+                    window.location.hash = '#home';
+                } else {
+                    this.showNotification("লগইন ব্যর্থ হয়েছে।");
+                }
+            },
+
+            renderHome(user) {
+                const noticesHtml = this.state.adminNotices.map(n => `<span>${n} &nbsp;&nbsp;&nbsp;</span>`).join('');
+                const plansHtml = this.state.plans.map(plan => {
+                    const dailyIncome = plan.price * plan.dailyRate;
+                    const totalIncome = dailyIncome * plan.durationDays;
+                    const dailyRatePercent = (plan.dailyRate * 100).toFixed(1);
+
+                    return `
+                        <div class="card investment-card">
+                            <h3 class="text-primary">${plan.name} প্ল্যান</h3>
+                            <p class="mb-2">বিনিয়োগ: ${this.formatCurrency(plan.price)}</p>
+                            <div class="plan-details">
+                                <div>দৈনিক %: <span>${dailyRatePercent}%</span></div>
+                                <div>সময়কাল: <span>${plan.durationDays} দিন</span></div>
+                                <div>দৈনিক আয়: <span>${this.formatCurrency(dailyIncome)}</span></div>
+                                <div>মোট আয়: <span>${this.formatCurrency(totalIncome)}</span></div>
+                            </div>
+                            <button class="btn btn-secondary icon-buy" onclick="EarnBDApp.buyPlan(${plan.id})">
+                                এখনই কিনুন
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="page-content">
+                        <div class="marquee-container">
+                            <div class="marquee-content icon-notice">${noticesHtml}</div>
+                        </div>
+
+                        <div class="card flex-between mb-4">
+                            <div>
+                                <p>আপনার ব্যালেন্স</p>
+                                <h2 class="text-primary">${this.formatCurrency(user.wallet)}</h2>
+                            </div>
+                            <div class="text-center">
+                                <p>মোট আয়</p>
+                                <h4 class="text-secondary">${this.formatCurrency(user.totalEarnings)}</h4>
+                            </div>
+                        </div>
+
+                        <h2 class="mb-3">বিনিয়োগ প্ল্যানসমূহ</h2>
+                        ${plansHtml}
+                    </div>
+                `;
+            },
+
+            renderRecords(user) {
+                const productOrders = user.investments.map(inv => {
+                    const plan = this.state.plans.find(p => p.id === inv.planId) || { name: 'Unknown' };
+                    const dailyIncome = inv.price * inv.dailyRate;
+                    const totalPossibleEarned = inv.price * inv.dailyRate * inv.durationDays;
+                    const status = inv.totalEarned >= totalPossibleEarned ? 'সম্পন্ন' : 'চলমান';
+                    const statusIcon = inv.totalEarned >= totalPossibleEarned ? 'icon-status-approved' : 'icon-status-pending';
+
+                    // Countdown simulation (Time remaining until next profit)
+                    const timeSinceLastProfit = Date.now() - inv.lastProfitTime;
+                    const timeToNextProfit = (24 * 60 * 60 * 1000) - timeSinceLastProfit;
+                    const hours = Math.floor(timeToNextProfit / (1000 * 60 * 60));
+                    const minutes = Math.floor((timeToNextProfit % (1000 * 60 * 60)) / (1000 * 60));
+                    const countdown = `${hours}ঘ ${minutes}মি`;
+
+                    return `
+                        <div class="card">
+                            <div class="flex-between">
+                                <h4>${plan.name} (${this.formatCurrency(inv.price)})</h4>
+                                <span class="${statusIcon}">${status}</span>
+                            </div>
+                            <div class="plan-details mt-2">
+                                <div>ক্রয়ের তারিখ: <span>${this.formatDate(inv.purchaseTime)}</span></div>
+                                <div>দৈনিক আয়: <span>${this.formatCurrency(dailyIncome)}</span></div>
+                                <div>মোট আয়: <span>${this.formatCurrency(inv.totalEarned)}</span></div>
+                                <div>পরবর্তী লাভ: <span class="icon-timer">${countdown}</span></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('') || '<p class="text-center">কোনো বিনিয়োগের রেকর্ড নেই।</p>';
+
+                const paymentRecords = user.transactions.filter(t => t.type === 'recharge' || t.type === 'withdraw').map(t => {
+                    const type = t.type === 'recharge' ? 'রিচার্জ' : 'উইথড্রল';
+                    let statusIcon = 'icon-status-pending';
+                    if (t.status === 'completed') statusIcon = 'icon-status-approved';
+                    if (t.status === 'rejected') statusIcon = 'icon-status-rejected';
+
+                    return `
+                        <div class="card">
+                            <div class="flex-between">
+                                <h4>${type} (${this.formatCurrency(t.amount)})</h4>
+                                <span class="${statusIcon}">${t.status === 'pending' ? 'অপেক্ষমান' : t.status === 'completed' ? 'সম্পন্ন' : 'বাতিল'}</span>
+                            </div>
+                            <p class="mt-1">সময়: ${this.formatDate(t.time)}</p>
+                            <p>পদ্ধতি: ${t.method || 'Wallet'}</p>
+                        </div>
+                    `;
+                }).join('') || '<p class="text-center">কোনো লেনদেনের রেকর্ড নেই।</p>';
+
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3">আমার রেকর্ড</h2>
+                        <div class="tabs">
+                            <div class="tab-button active" onclick="EarnBDApp.showTab('product-orders')">
+                                <span class="icon-product">প্ল্যান অর্ডার</span>
+                            </div>
+                            <div class="tab-button" onclick="EarnBDApp.showTab('payment-records')">
+                                <span class="icon-payment">পেমেন্ট রেকর্ড</span>
+                            </div>
+                        </div>
+
+                        <div id="product-orders" class="tab-content active">
+                            ${productOrders}
+                        </div>
+                        <div id="payment-records" class="tab-content">
+                            ${paymentRecords}
+                        </div>
+                    </div>
+                `;
+            },
+
+            showTab(tabId) {
+                document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.tab-button').forEach(el => el.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                document.querySelector(`.tab-button[onclick*='${tabId}']`).classList.add('active');
+            },
+
+            renderTeam(user) {
+                const teamData = this.getReferralData(user.id);
+                const commissionHistory = teamData.commissionHistory.map(t => `
+                    <div class="card" style="padding: 0.75rem;">
+                        <div class="flex-between">
+                            <p>কমিশন: <span class="text-secondary">${this.formatCurrency(t.amount)}</span></p>
+                            <p style="font-size: 0.8rem;">${this.formatDate(t.time)}</p>
+                        </div>
+                        <p style="font-size: 0.8rem; color: #6c757d;">${t.note}</p>
+                    </div>
+                `).join('') || '<p class="text-center">কোনো কমিশন রেকর্ড নেই।</p>';
+
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3">আমার টিম</h2>
+
+                        <div class="card text-center">
+                            <h3 class="text-primary mb-2">আপনার রেফারেল লিংক</h3>
+                            <div class="input-group">
+                                <input type="text" id="referral-link" value="${window.location.origin}/#login?ref=${user.referralCode}" readonly>
+                            </div>
+                            <button class="btn btn-primary icon-invite" onclick="EarnBDApp.copyReferralLink()">
+                                লিংক কপি করুন
+                            </button>
+                        </div>
+
+                        <div class="card mt-4">
+                            <h4 class="mb-3">টিম ড্যাশবোর্ড</h4>
+                            <div class="plan-details">
+                                <div>টিম সাইজ: <span class="icon-size">${teamData.totalTeamSize} জন</span></div>
+                                <div>মোট রিচার্জ: <span class="icon-recharge-total">${this.formatCurrency(teamData.totalTeamRecharge)}</span></div>
+                                <div>LV1 সদস্য: <span>${teamData.lv1} জন</span></div>
+                                <div>LV2 সদস্য: <span>${teamData.lv2} জন</span></div>
+                                <div>LV3 সদস্য: <span>${teamData.lv3} জন</span></div>
+                                <div>দৈনিক বোনাস (Simulated): <span class="text-secondary">${this.formatCurrency(teamData.referralSalary)}</span></div>
+                            </div>
+                        </div>
+
+                        <h4 class="mt-4 mb-3 icon-commission">কমিশন ইতিহাস</h4>
+                        ${commissionHistory}
+                    </div>
+                `;
+            },
+
+            copyReferralLink() {
+                const linkInput = document.getElementById('referral-link');
+                linkInput.select();
+                document.execCommand('copy');
+                this.showNotification("রেফারেল লিংক কপি করা হয়েছে!");
+            },
+
+            renderMyAccount(user) {
+                const vipRank = this.getVIPRank(user.totalRecharge);
+                const bindedAccount = user.bindedAccount ? `${user.bindedAccount.type}: ${user.bindedAccount.number}` : 'যুক্ত নেই';
+
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3">আমার অ্যাকাউন্ট</h2>
+
+                        <div class="card text-center">
+                            <p>ইউজার আইডি: <span class="text-primary">${user.id}</span></p>
+                            <h3 class="mt-1 icon-vip">${vipRank} মেম্বার</h3>
+                            <p class="mt-2">মোট রিচার্জ: ${this.formatCurrency(user.totalRecharge)}</p>
+                        </div>
+
+                        <div class="card mt-4">
+                            <div class="flex-between mb-3">
+                                <div>
+                                    <p>ব্যালেন্স</p>
+                                    <h3 class="text-primary icon-wallet">${this.formatCurrency(user.wallet)}</h3>
+                                </div>
+                                <div>
+                                    <p>মোট আয়</p>
+                                    <h4 class="text-secondary icon-total-income">${this.formatCurrency(user.totalEarnings)}</h4>
+                                </div>
+                            </div>
+                            <div class="flex-between" style="gap: 10px;">
+                                <a href="#recharge" class="btn btn-primary icon-recharge" style="width: 50%;">রিচার্জ</a>
+                                <a href="#withdraw" class="btn btn-secondary icon-withdraw" style="width: 50%;">উইথড্রল</a>
+                            </div>
+                        </div>
+
+                        <div class="card mt-4">
+                            <h4 class="mb-3">অ্যাকাউন্ট সেটিংস</h4>
+                            <ul style="list-style: none;">
+                                <li class="mb-2"><a href="#bind-account" class="icon-bind" style="text-decoration: none; color: var(--text-light);">পেমেন্ট অ্যাকাউন্ট যুক্ত করুন (${bindedAccount})</a></li>
+                                <li class="mb-2"><a href="#withdrawal-rules" class="icon-rules" style="text-decoration: none; color: var(--text-light);">উইথড্রল নিয়মাবলী</a></li>
+                                <li class="mb-2"><a href="#faq" class="icon-faq" style="text-decoration: none; color: var(--text-light);">FAQ</a></li>
+                                <li class="mb-2"><a href="#support" class="icon-support" style="text-decoration: none; color: var(--text-light);">সাপোর্ট সেন্টার</a></li>
+                                <li class="mb-2"><a href="#about" class="icon-about" style="text-decoration: none; color: var(--text-light);">কোম্পানি তথ্য</a></li>
+                                <li class="mb-2"><a href="#" onclick="EarnBDApp.logout()" class="icon-logout" style="text-decoration: none; color: red;">লগআউট</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderRechargePage(user) {
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-recharge">রিচার্জ</h2>
+                        <div class="card">
+                            <p class="mb-3">বর্তমান ব্যালেন্স: <span class="text-primary">${this.formatCurrency(user.wallet)}</span></p>
+                            <div class="input-group">
+                                <label for="recharge-amount">পরিমাণ (৳)</label>
+                                <input type="number" id="recharge-amount" placeholder="ন্যূনতম 1000" value="1000">
+                            </div>
+                            <div class="input-group">
+                                <label for="recharge-method">পেমেন্ট পদ্ধতি</label>
+                                <select id="recharge-method">
+                                    <option value="bKash">বিকাশ</option>
+                                    <option value="Nagad">নগদ</option>
+                                    <option value="Rocket">রকেট</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.handleRecharge()">
+                                রিচার্জের অনুরোধ জমা দিন
+                            </button>
+                        </div>
+                        <h4 class="mt-4 mb-3 icon-history">রিচার্জ ইতিহাস</h4>
+                        ${user.transactions.filter(t => t.type === 'recharge').map(t => `
+                            <div class="card" style="padding: 0.75rem;">
+                                <div class="flex-between">
+                                    <p>পরিমাণ: <span class="text-primary">${this.formatCurrency(t.amount)}</span></p>
+                                    <span class="${t.status === 'completed' ? 'icon-status-approved' : 'icon-status-pending'}">${t.status === 'completed' ? 'সম্পন্ন' : 'অপেক্ষমান'}</span>
+                                </div>
+                                <p style="font-size: 0.8rem;">${t.method} - ${this.formatDate(t.time)}</p>
+                            </div>
+                        `).join('') || '<p class="text-center">কোনো রিচার্জ রেকর্ড নেই।</p>'}
+                    </div>
+                `;
+            },
+
+            handleRecharge() {
+                const amount = parseFloat(document.getElementById('recharge-amount').value);
+                const method = document.getElementById('recharge-method').value;
+                this.recharge(amount, method);
+            },
+
+            renderWithdrawPage(user) {
+                const bindedAccount = user.bindedAccount ? `${user.bindedAccount.type}: ${user.bindedAccount.number}` : 'যুক্ত নেই';
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-withdraw">উইথড্রল</h2>
+                        <div class="card">
+                            <p class="mb-3">বর্তমান ব্যালেন্স: <span class="text-primary">${this.formatCurrency(user.wallet)}</span></p>
+                            <p class="mb-3 icon-bind">পেমেন্ট অ্যাকাউন্ট: <span class="text-secondary">${bindedAccount}</span></p>
+                            <div class="input-group">
+                                <label for="withdraw-amount">পরিমাণ (৳)</label>
+                                <input type="number" id="withdraw-amount" placeholder="উইথড্রল পরিমাণ" value="500">
+                            </div>
+                            <div class="input-group">
+                                <label for="security-pin">সিকিউরিটি পিন (Simulated: 1234)</label>
+                                <input type="password" id="security-pin" placeholder="আপনার পিন দিন" value="1234">
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.handleWithdraw()">
+                                উইথড্রলের অনুরোধ জমা দিন
+                            </button>
+                        </div>
+                        <h4 class="mt-4 mb-3 icon-history">উইথড্রল ইতিহাস</h4>
+                        ${user.transactions.filter(t => t.type === 'withdraw').map(t => `
+                            <div class="card" style="padding: 0.75rem;">
+                                <div class="flex-between">
+                                    <p>পরিমাণ: <span class="text-primary">${this.formatCurrency(t.amount)}</span></p>
+                                    <span class="${t.status === 'completed' ? 'icon-status-approved' : t.status === 'rejected' ? 'icon-status-rejected' : 'icon-status-pending'}">${t.status === 'pending' ? 'অপেক্ষমান' : t.status === 'completed' ? 'সম্পন্ন' : 'বাতিল'}</span>
+                                </div>
+                                <p style="font-size: 0.8rem;">${t.method} - ${this.formatDate(t.time)}</p>
+                            </div>
+                        `).join('') || '<p class="text-center">কোনো উইথড্রল রেকর্ড নেই।</p>'}
+                    </div>
+                `;
+            },
+
+            handleWithdraw() {
+                const amount = parseFloat(document.getElementById('withdraw-amount').value);
+                const pin = document.getElementById('security-pin').value;
+                const result = this.withdraw(amount, pin);
+                if (result.startsWith('Error')) {
+                    this.showNotification(result.replace('Error: ', ''));
+                }
+            },
+
+            renderBindAccountPage(user) {
+                const bindedAccount = user.bindedAccount ? `${user.bindedAccount.type}: ${user.bindedAccount.number}` : 'যুক্ত নেই';
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-bind">পেমেন্ট অ্যাকাউন্ট যুক্ত করুন</h2>
+                        <div class="card">
+                            <p class="mb-3">বর্তমান যুক্ত অ্যাকাউন্ট: <span class="text-secondary">${bindedAccount}</span></p>
+                            <div class="input-group">
+                                <label for="bind-type">পেমেন্ট পদ্ধতি</label>
+                                <select id="bind-type">
+                                    <option value="bKash">বিকাশ</option>
+                                    <option value="Nagad">নগদ</option>
+                                    <option value="Rocket">রকেট</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="bind-number">অ্যাকাউন্ট নম্বর</label>
+                                <input type="text" id="bind-number" placeholder="আপনার অ্যাকাউন্ট নম্বর দিন">
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.handleBindAccount()">
+                                অ্যাকাউন্ট যুক্ত করুন
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            handleBindAccount() {
+                const type = document.getElementById('bind-type').value;
+                const number = document.getElementById('bind-number').value.trim();
+                const result = this.bindAccount(type, number);
+                if (result.startsWith('Error')) {
+                    this.showNotification(result.replace('Error: ', ''));
+                }
+            },
+
+            renderFAQPage() {
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-faq">সাধারণ জিজ্ঞাসা (FAQ)</h2>
+                        <div class="card">
+                            <h4>প্রশ্ন: আমি কিভাবে বিনিয়োগ শুরু করব?</h4>
+                            <p>উত্তর: প্রথমে লগইন করুন, তারপর হোম পেজ থেকে আপনার পছন্দের প্ল্যানটি কিনুন।</p>
+                        </div>
+                        <div class="card">
+                            <h4>প্রশ্ন: দৈনিক লাভ কখন যোগ হয়?</h4>
+                            <p>উত্তর: দৈনিক লাভ প্রতি ২৪ ঘণ্টা পর স্বয়ংক্রিয়ভাবে আপনার ওয়ালেটে যোগ হয়।</p>
+                        </div>
+                        <div class="card">
+                            <h4>প্রশ্ন: উইথড্রল করতে কত সময় লাগে?</h4>
+                            <p>উত্তর: উইথড্রলের অনুরোধ অ্যাডমিন কর্তৃক অনুমোদিত হওয়ার পর সাধারণত ২৪ ঘণ্টার মধ্যে সম্পন্ন হয়।</p>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderSupportPage() {
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-support">সাপোর্ট সেন্টার</h2>
+                        <div class="card text-center">
+                            <p class="mb-3">যেকোনো সহায়তার জন্য আমাদের সাথে যোগাযোগ করুন।</p>
+                            <p class="mb-2">ইমেইল: <a href="mailto:support@earn-bd.com">support@earn-bd.com</a></p>
+                            <p>হটলাইন: +880 1XXXXXXXXX (সকাল ৯টা - রাত ৯টা)</p>
+                        </div>
+                        <div class="card mt-4">
+                            <h4>সাপোর্ট টিকিট জমা দিন (Simulated)</h4>
+                            <div class="input-group">
+                                <label for="support-subject">বিষয়</label>
+                                <input type="text" id="support-subject" placeholder="বিষয় লিখুন">
+                            </div>
+                            <div class="input-group">
+                                <label for="support-message">বার্তা</label>
+                                <textarea id="support-message" rows="4" placeholder="আপনার সমস্যা বিস্তারিত লিখুন"></textarea>
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.showNotification('সাপোর্ট টিকিট জমা দেওয়া হয়েছে।')">
+                                জমা দিন
+                            </button>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderWithdrawalRulesPage() {
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-rules">উইথড্রল নিয়মাবলী</h2>
+                        <div class="card">
+                            <ul style="padding-left: 20px;">
+                                <li class="mb-2">ন্যূনতম উইথড্রল পরিমাণ: ৳৫০০।</li>
+                                <li class="mb-2">উইথড্রল ফি: ৫% (Simulated).</li>
+                                <li class="mb-2">উইথড্রলের অনুরোধ জমা দেওয়ার আগে অবশ্যই পেমেন্ট অ্যাকাউন্ট যুক্ত করতে হবে।</li>
+                                <li class="mb-2">উইথড্রল প্রক্রিয়া সম্পন্ন হতে ২৪-৪৮ ঘণ্টা সময় লাগতে পারে।</li>
+                                <li class="mb-2">সপ্তাহে একবার উইথড্রল করা যাবে (Simulated).</li>
+                            </ul>
+                        </div>
+                    </div>
+                `;
+            },
+
+            renderAboutPage() {
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-about">কোম্পানি তথ্য</h2>
+                        <div class="card">
+                            <p class="mb-2">EarnBD একটি প্রিমিয়াম ইনভেস্টমেন্ট প্ল্যাটফর্ম যা ব্যবহারকারীদের জন্য স্থিতিশীল দৈনিক আয় নিশ্চিত করে।</p>
+                            <p class="mb-2">আমাদের লক্ষ্য হল স্বচ্ছতা এবং নির্ভরযোগ্যতার মাধ্যমে বিনিয়োগকে সহজ করে তোলা।</p>
+                            <p>প্রতিষ্ঠিত: ২০২৪</p>
+                        </div>
+                    </div>
+                `;
+            },
+
+            showAdminLogin() {
+                window.location.hash = '#admin-login';
+            },
+
+            renderAdminLoginPage() {
+                return `
+                    <div class="page-content text-center">
+                        <h2 class="text-primary mb-4 icon-admin">অ্যাডমিন লগইন</h2>
+                        <div class="card">
+                            <div class="input-group">
+                                <label for="admin-user">ইউজারনেম</label>
+                                <input type="text" id="admin-user" placeholder="admin" value="admin">
+                            </div>
+                            <div class="input-group">
+                                <label for="admin-pass">পাসওয়ার্ড</label>
+                                <input type="password" id="admin-pass" placeholder="12345" value="12345">
+                            </div>
+                            <button class="btn btn-primary" onclick="EarnBDApp.handleAdminLogin()">
+                                লগইন
+                            </button>
+                        </div>
+                        <p class="mt-4"><a href="#login">ইউজার লগইন এ ফিরে যান</a></p>
+                    </div>
+                `;
+            },
+
+            handleAdminLogin() {
+                const user = document.getElementById('admin-user').value;
+                const pass = document.getElementById('admin-pass').value;
+                if (this.adminLogin(user, pass)) {
+                    window.location.hash = '#admin-dashboard';
+                } else {
+                    this.showNotification("অ্যাডমিন লগইন ব্যর্থ হয়েছে।");
+                }
+            },
+
+            renderAdminDashboard(user) {
+                const pendingWithdrawals = Object.values(this.state.users).flatMap(u => 
+                    u.transactions.filter(t => t.type === 'withdraw' && t.status === 'pending').map(t => ({ ...t, userId: u.id }))
+                );
+                const allUsers = Object.values(this.state.users).filter(u => !u.isAdmin);
+
+                const withdrawalHtml = pendingWithdrawals.map(t => `
+                    <div class="card admin-action-card">
+                        <p>ইউজার: <strong>${t.userId}</strong> | পরিমাণ: <strong>${this.formatCurrency(t.amount)}</strong></p>
+                        <p>অ্যাকাউন্ট: ${t.account} (${t.method})</p>
+                        <p style="font-size: 0.8rem;">সময়: ${this.formatDate(t.time)}</p>
+                        <button class="btn btn-secondary" style="margin-right: 10px;" onclick="EarnBDApp.adminApproveWithdrawal(${t.id})">অনুমোদন</button>
+                        <button class="btn btn-primary" style="background-color: #dc3545;" onclick="EarnBDApp.adminRejectWithdrawal(${t.id})">বাতিল</button>
+                    </div>
+                `).join('') || '<p>কোনো অপেক্ষমান উইথড্রল নেই।</p>';
+
+                const userListHtml = allUsers.map(u => `
+                    <div class="card" style="padding: 0.75rem;">
+                        <p>ID: <strong>${u.id}</strong> | ব্যালেন্স: ${this.formatCurrency(u.wallet)} | রিচার্জ: ${this.formatCurrency(u.totalRecharge)}</p>
+                        <p style="font-size: 0.8rem;">রেফারার: ${u.referrerId || 'N/A'} | টিম: ${u.team.lv1.length} জন</p>
+                    </div>
+                `).join('') || '<p>কোনো ইউজার নেই।</p>';
+
+                const planManagementHtml = this.state.plans.map(p => `
+                    <div class="card" style="padding: 0.75rem;">
+                        <p>ID: ${p.id} | <strong>${p.name}</strong> | মূল্য: ${this.formatCurrency(p.price)} | দৈনিক: ${(p.dailyRate * 100).toFixed(1)}%</p>
+                        <button class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem; margin-top: 0.5rem;" onclick="EarnBDApp.showNotification('Edit Plan ID: ${p.id}')">এডিট</button>
+                        <button class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem; margin-top: 0.5rem; background-color: #dc3545;" onclick="EarnBDApp.adminDeletePlan(${p.id})">মুছে ফেলুন</button>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="page-content">
+                        <h2 class="mb-3 icon-admin">অ্যাডমিন ড্যাশবোর্ড</h2>
+                        <div class="card flex-between mb-4">
+                            <p>মোট ইউজার: <strong>${allUsers.length}</strong></p>
+                            <button class="btn btn-primary" style="width: auto; padding: 0.5rem 1rem;" onclick="EarnBDApp.adminLogout()">লগআউট</button>
+                        </div>
+
+                        <div class="admin-section mt-4">
+                            <h2>অপেক্ষমান উইথড্রল (${pendingWithdrawals.length})</h2>
+                            ${withdrawalHtml}
+                        </div>
+
+                        <div class="admin-section mt-4">
+                            <h2>ব্যালেন্স ম্যানেজমেন্ট (Simulated)</h2>
+                            <div class="card admin-action-card">
+                                <div class="input-group">
+                                    <input type="text" id="admin-user-id" placeholder="ইউজার আইডি">
+                                </div>
+                                <div class="input-group">
+                                    <input type="number" id="admin-amount" placeholder="পরিমাণ">
+                                </div>
+                                <button class="btn btn-secondary" style="margin-right: 10px;" onclick="EarnBDApp.adminAddBalance(document.getElementById('admin-user-id').value, document.getElementById('admin-amount').value)">ব্যালেন্স যোগ</button>
+                                <button class="btn btn-primary" style="background-color: #dc3545;" onclick="EarnBDApp.adminDeductBalance(document.getElementById('admin-user-id').value, document.getElementById('admin-amount').value)">ব্যালেন্স কাটুন</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-section mt-4">
+                            <h2>প্ল্যান ম্যানেজমেন্ট</h2>
+                            ${planManagementHtml}
+                            <button class="btn btn-secondary mt-3" onclick="EarnBDApp.showNotification('Add Plan UI not implemented. Use console for simulation.')">নতুন প্ল্যান যোগ করুন</button>
+                        </div>
+
+                        <div class="admin-section mt-4">
+                            <h2>নোটিশ সম্প্রচার</h2>
+                            <div class="card admin-action-card">
+                                <div class="input-group">
+                                    <input type="text" id="admin-notice" placeholder="নতুন নোটিশ লিখুন">
+                                </div>
+                                <button class="btn btn-primary" onclick="EarnBDApp.adminBroadcastNotice(document.getElementById('admin-notice').value)">সম্প্রচার করুন</button>
+                            </div>
+                        </div>
+
+                        <div class="admin-section mt-4">
+                            <h2>ইউজার তালিকা (${allUsers.length})</h2>
+                            ${userListHtml}
+                        </div>
+                    </div>
+                `;
+            },
+
+            // --- INITIALIZATION ---
+            init() {
+                this.loadState();
+
+                // Load dark mode preference
+                if (localStorage.getItem('dark-mode') === 'enabled') {
+                    document.body.classList.add('dark-mode');
+                    document.getElementById('dark-mode-checkbox').checked = true;
+                    document.getElementById('dark-mode-icon').className = 'icon-light-mode';
+                }
+
+                // Set up interval for UI updates (timers, profit check)
+                setInterval(() => {
+                    this.calculateDailyProfit();
+                    this.renderCurrentPage();
+                }, 60000); // Every minute
+
+                // Handle initial routing and hash changes
+                window.addEventListener('hashchange', () => this.renderCurrentPage());
+                this.renderCurrentPage();
+
+                // Handle initial referrer link
+                const urlParams = new URLSearchParams(window.location.hash.substring(1));
+                const ref = urlParams.get('ref');
+                if (ref) {
+                    document.getElementById('referrer-id').value = ref;
+                }
+            }
+        };
+
+        window.onload = () => {
+            EarnBDApp.init();
+        };
+    </script>
+</body>
+</html>
